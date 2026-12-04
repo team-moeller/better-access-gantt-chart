@@ -3,32 +3,41 @@ Gantt charts in Access with JavaScript
 
 ## Why Better Access Gantt Chart?
 
-Microsoft Access offers various chart types. However, when it comes to project planning, one type of chart is missing: the Gantt chart. This project aims to fill that gap.
+Microsoft Access includes several chart types, but one essential project management visualization is missing: the Gantt chart. This project aims to fill that gap.
 
-Numerous JavaScript libraries exist online that address this topic, some of which are freely available. In this project, we use [Frappe Gantt](https://github.com/frappe/gantt), an open-source JavaScript library.
+Many JavaScript libraries provide Gantt chart functionality, including several high-quality open-source options. In this project, we use [Frappe Gantt](https://github.com/frappe/gantt), an open-source JavaScript library.
 
-Our data source is a table in Access containing the project tasks. From this, we create a corresponding Gantt chart using Frappe Gantt Chart and display it in the Edge browser control.
+Project tasks are stored in a Microsoft Access table. The application automatically generates a Gantt chart using Frappe Gantt and displays it within the built-in Edge Browser Control.
 
-The solution is designed to be interactive. Changes made by the user in the Gantt chart are automatically reflected in the task table.
+The chart is fully interactive. Changes made directly in the Gantt view are automatically synchronized back to the underlying Access task table.
 
-## You want to give it a try?
+## Features
+* Interactive Gatt charts directly within Microsof Access
+* Powered by the open-source Frappe Gantt library
+* Two-way snchronization between the chart an Access tables
+* Native integration with the Microsoft Edge Browser Control
+* Fully VBA-based implementation
+* Easy integration into existing Acess applications
+* No extenal server or cloud service required
+
+## Want to see it in action?
 1. Download the [latest release](https://github.com/team-moeller/better-access-gantt-chart/releases/latest)
-2. Unpack the files to a trusted folder
+2. Extract the files to a trusted local folder
 3. Run the database
 4. Push the button: "Create Gantt Chart"
 
-## How to integrate into your own database?
-**1. Import of the class modules**
+## How do I integrate the Gantt chart into my own database?
+**1. Import the Required Class Modules**
 
-First, the class module "cls_Better_Access_Gantt_Chart" and all class modules with the name "cls_Gantt_*" must be imported from the demo database into your Access database.
+First, the class module "cls_Better_Access_Gantt_Chart" and all related class modules whose names begin with "cls_Gantt_" must be imported from the demo database into your Access database.
 
-**2. Insert edge browser control on form**
+**2. Add an Edge Browser Control to a Form**
 
-The second step is to add an edge browser control to display the chart on a form. It is best to give the control a meaningful name. This is required later in the VBA code. I like to use the name "ctlEdgeBrowser" for this.
+The second step is to add an edge browser control to display the chart on a form. Assign a meaningful name to the control. This is required later in the VBA code. I like to use the name "ctlEdgeBrowser" for this.
 
-**3. Insert code for generating the Gantt chart**
+**3. Add VBA Code to Generate the Gantt Chart**
 
-The best thing to do is to add another button. In the click event, paste the following code:
+Add a button that triggers the chart generation process. In the click event, paste the following code:
 
 ```vba
 Dim myGantt As cls_Better_Access_Gantt_Chart  
