@@ -44,6 +44,6 @@ Dim myGantt As cls_Better_Access_Gantt_Chart
 Set myGantt = New cls_Better_Access_Gantt_Chart
 Set myGantt.Control = Me.ctlEdgeBrowser
 ' Add chart properties.
-' The code in frm_Demo provides an example and demonstrates the possibilities.  
+' The code in frm_Demo demonstrates the available features and provides practical examples.
 myGantt.ShowGanttChart  
 ```
